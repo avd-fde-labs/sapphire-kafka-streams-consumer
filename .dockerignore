@@ -1,0 +1,58 @@
+# Exclude target directory (will be built inside container)
+target/
+
+# Exclude logs
+logs/
+*.log
+*.log.*
+
+# Exclude state directory
+state/
+/tmp/kafka-streams/
+
+# IDE files
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Documentation (not needed in image)
+*.md
+!README.md
+
+# Environment files (will be provided at runtime)
+.env
+.env.local
+config/*.env
+
+# Docker files
+docker-compose.yml
+Dockerfile
+
+# Scripts (not needed in image)
+scripts/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~
+
+# Maven wrapper (not needed, using base image maven)
+.mvn/
+mvnw
+mvnw.cmd

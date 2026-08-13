@@ -1,0 +1,57 @@
+# Kafka Streams Configuration
+# Override these with environment variables in production
+
+kafka:
+  bootstrap:
+    servers: localhost:9092
+
+schema:
+  registry:
+    url: http://localhost:8081
+
+application:
+  id: sapphire-kafka-streams-consumer
+
+topics:
+  input: health.metrics.activity
+  alert: health.metrics.activity.alerts
+
+state:
+  store:
+    dir: /tmp/kafka-streams
+
+stream:
+  threads:
+    num: 2
+
+alert:
+  step:
+    threshold: 50
+  window:
+    minutes: 5
+  grace:
+    period:
+      seconds: 30
+
+processing:
+  guarantee: exactly_once_v2
+  commit:
+    interval:
+      ms: 10000
+  cache:
+    max:
+      bytes:
+        buffering: 10485760
+
+consumer:
+  auto:
+    offset:
+      reset: earliest
+
+# Clean state on startup (for development only)
+clean:
+  state:
+    on:
+      start: false
+
+# Made with Bob
